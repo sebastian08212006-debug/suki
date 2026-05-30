@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title>Suki Cafe | Bonifacio Stopover BGC</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-cozy-paper: #F6F0EA;
+            --grid-line: rgba(214, 198, 184, 0.45);
+            --suki-terracotta: #E05A36;
+            --suki-terracotta-dark: #C64320;
+            --suki-orange-soft: #FDF0EC;
+            --suki-cream: #FFFDFB;
+            --text-charcoal: #3D3531;
+            --text-light: #8A7E78;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-cozy-paper);
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-charcoal);
+            font-family: 'Quicksand', sans-serif;
+            padding: 24px 16px 50px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* FLOATING MINI HEADER */
+        header {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            background: rgba(255, 253, 251, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(224, 90, 54, 0.08);
+        }
+
+        .brand-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            color: var(--suki-terracotta);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cloud-badge {
+            width: 24px;
+            height: 15px;
+            background: var(--suki-terracotta);
+            border-radius: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .cloud-badge::before, .cloud-badge::after {
+            content: '';
+            position: absolute;
+            background: var(--suki-terracotta);
+            border-radius: 50%;
+        }
+        .cloud-badge::before { width: 12px; height: 12px; top: -6px; left: 4px; }
+        .cloud-badge::after { width: 10px; height: 10px; top: -4px; right: 3px; }
+
+        .ig-tag {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--suki-terracotta);
+            background: var(--suki-orange-soft);
+            padding: 8px 16px;
+            border-radius: 100px;
+            text-decoration: none;
+            border: 1px dashed rgba(224, 90, 54, 0.2);
+        }
+
+        /* CONTAINER STACK */
+        .stack-container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* 1. HERO POLAROID */
+        .polaroid-card {
+            background: var(--suki-cream);
+            padding: 16px 16px 28px 16px;
+            border-radius: 4px;
+            box-shadow: 0 12px 30px rgba(61, 53, 49, 0.08);
+            transform: rotate(-1deg);
+            border: 1px solid rgba(198, 180, 160, 0.2);
+            position: relative;
+        }
+
+        .polaroid-card::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 35%;
+            width: 100px;
+            height: 24px;
+            background: rgba(224, 90, 54, 0.15);
+            backdrop-filter: blur(2px);
+            transform: rotate(2deg);
+            border-left: 2px dashed rgba(224,90,54,0.1);
+            border-right: 2px dashed rgba(224,90,54,0.1);
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #F2ECE6;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .polaroid-caption {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            text-align: center;
+            color: var(--text-charcoal);
+            font-weight: 500;
+        }
+
+        .polaroid-caption span {
+            color: var(--suki-terracotta);
+        }
+
+        /* 2. MOBILE COFFEE CART (CATERING SECTION) */
+        .cart-card {
+            background: var(--suki-cream);
+            border-radius: 20px;
+            padding: 36px 24px 28px 24px;
+            box-shadow: 0 12px 30px rgba(61, 53, 49, 0.05);
+            border: 1px solid rgba(198, 180, 160, 0.2);
+            position: relative;
+            transform: rotate(1deg);
+        }
+
+        /* Realistic Binder Clips from the IG post */
+        .cart-card::before, .cart-card::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            width: 24px;
+            height: 20px;
+            background: #3D3531;
+            border-radius: 3px;
+        }
+        .cart-card::before { left: 30%; }
+        .cart-card::after { right: 30%; }
+
+        /* Binder loop silver wires */
+        .clip-wire-left, .clip-wire-right {
+            position: absolute;
+            top: -22px;
+            width: 18px;
+            height: 16px;
+            border: 2px solid #8A7E78;
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            z-index: 5;
+        }
+        .clip-wire-left { left: 31%; }
+        .clip-wire-right { right: 31%; }
+
+        .cart-heading {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            color: var(--suki-terracotta);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .cart-sub {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: center;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .cart-perks {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 22px;
+            background: var(--bg-cozy-paper);
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .perk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .perk-icon {
+            color: var(--suki-terracotta);
+            font-weight: 700;
+        }
+
+        .book-btn {
+            display: block;
+            background: var(--suki-terracotta);
+            color: var(--suki-cream);
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 6px 16px rgba(224, 90, 54, 0.15);
+            transition: .2s;
+        }
+
+        .book-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 3. RECEIPT PHOTOBOOTH STRIP */
+        .film-strip-container {
+            background: #25211F;
+            padding: 24px 18px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            transform: rotate(-0.5deg);
+            color: #F5EFEB;
+        }
+
+        .film-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed rgba(255,255,255,0.15);
+            padding-bottom: 10px;
+        }
+
+        .film-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #A89F99;
+            text-transform: uppercase;
+        }
+
+        .film-badge {
+            font-family: 'Fredoka', sans-serif;
+            background: var(--suki-terracotta);
+            font-size: 0.75rem;
+            padding: 3px 9px;
+            border-radius: 4px;
+            color: var(--suki-cream);
+        }
+
+        .film-picture-box {
+            background: #FFFFFF;
+            padding: 10px 10px 24px 10px;
+            border-radius: 2px;
+            color: #25211F;
+        }
+
+        .film-picture-box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .film-caption-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .film-description {
+            margin-top: 16px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #DDD4CE;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* 4. JAPANDI NOTEPAD MENU LAYOUT */
+        .notepad-card {
+            background: var(--suki-cream);
+            border-radius: 20px;
+            padding: 36px 24px 28px 24px;
+            box-shadow: 0 10px 30px rgba(61, 53, 49, 0.04);
+            position: relative;
+            border: 1px solid rgba(198, 180, 160, 0.15);
+        }
+
+        .notepad-card::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 20px;
+            right: 20px;
+            height: 10px;
+            background-image: radial-gradient(circle, #D1C6BC 4px, transparent 5px);
+            background-size: 24px 24px;
+        }
+
+        .card-heading {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            color: var(--suki-terracotta);
+            margin-bottom: 20px;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px dashed var(--suki-orange-soft);
+            padding-bottom: 8px;
+        }
+
+        .menu-section-divider {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 15px 0 5px 0;
+            font-weight: 700;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px dashed #EFE7E0;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-details { padding-right: 15px; }
+
+        .item-details .name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-charcoal);
+        }
+
+        .item-details .desc {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .price-badge {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            color: var(--suki-terracotta);
+            font-size: 0.9rem;
+            border: 1.5px solid var(--suki-terracotta);
+            padding: 6px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+            background: #FFF;
+            transform: rotate(1.5deg);
+        }
+
+        /* 5. OPERATION SHIFTS */
+        .schedule-box { display: flex; flex-direction: column; gap: 2px; }
+
+        .shift-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #EFE7E0;
+        }
+
+        .shift-row:last-of-type { border-bottom: none; }
+
+        .shift-row strong { font-weight: 700; color: var(--text-charcoal); }
+
+        .shift-time {
+            color: var(--suki-terracotta);
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            background: var(--suki-orange-soft);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .branch-meta-text {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.5;
+            background: #FDF9F5;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        /* STRUCTURAL CORE LINKS */
+        .action-button {
+            display: block;
+            width: 100%;
+            background: var(--suki-terracotta);
+            color: var(--suki-cream);
+            text-align: center;
+            padding: 18px;
+            border-radius: 16px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(224, 90, 54, 0.2);
+            transition: all 0.2s ease;
+            margin-top: 8px;
+            border-bottom: 4px solid var(--suki-terracotta-dark);
+        }
+
+        .action-button:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 600;
+            font-family: 'Space Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-title">
+            <div class="cloud-badge"></div>
+            suki cafe
+        </div>
+        <a href="https://instagram.com/sukicafebgc" target="_blank" class="ig-tag">@sukicafebgc</a>
+    </header>
+
+    <div class="stack-container">
+
+        <div class="polaroid-card">
+            <div class="photo-frame">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Suki Handpour Stream">
+            </div>
+            <div class="polaroid-caption">your daily brew, with a <span>smile.</span> ☁️</div>
+        </div>
+
+        <div class="clip-wire-left"></div>
+        <div class="clip-wire-right"></div>
+        <div class="cart-card">
+            <div class="cart-heading">🚚 Beans on Board</div>
+            <div class="cart-sub">Mobile Coffee Cart</div>
+
+            <div class="cart-perks">
+                <div class="perk-item">
+                    <span class="perk-icon">✦</span>
+                    <span><strong>Your Event, Upgraded:</strong> Bring the complete signature Suki Cafe aesthetic straight to your weddings, corporate spaces, or private parties.</span>
+                </div>
+                <div class="perk-item">
+                    <span class="perk-icon">✦</span>
+                    <span><strong>Full Service Setup:</strong> Handcrafted espresso drinks, premium Uji matcha varieties, and dedicated baristas at your service.</span>
+                </div>
+            </div>
+
+            <a href="https://ig.me/m/sukicafebgc" target="_blank" class="book-btn">DM Us to Book a Slot Now 🧡</a>
+        </div>
+
+        <div class="film-strip-container">
+            <div class="film-header">
+                <span class="film-title">SUKI_FILM_2026</span>
+                <span class="film-badge">LIVE IN STORE</span>
+            </div>
+            <div class="film-picture-box">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80" alt="Suki Photobooth Integration Strip">
+                <div class="film-caption-text">SUKI PHOTOBOOTH FRAME</div>
+            </div>
+            <div class="film-description">
+                <strong>📸 Buy your brew & get a print too!</strong><br>
+                Order any crafted blend over the lounge counter and instantly get a custom snapshot printed onto your receipt ribbon.
+            </div>
+        </div>
+
+        <div class="notepad-card">
+            <div class="card-heading">📋 Menu Board</div>
+
+            <div class="menu-section-divider">Espresso Core</div>
+            <div class="menu-list">
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="name">Suki Cloud Brew</div>
+                        <div class="desc">Rich iced espresso paired perfectly under a thick velvety sweet cream top cold foam layer</div>
+                    </div>
+                    <div class="price-badge">₱155</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="name">Spanish Latte</div>
+                        <div class="desc">Double espresso pull married elegantly with textured sweet condensed milk blend</div>
+                    </div>
+                    <div class="price-badge">₱130</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="name">Cafe Americano</div>
+                        <div class="desc">Clean, smooth double shots over temperature balanced artisan water</div>
+                    </div>
+                    <div class="price-badge">₱100</div>
+                </div>
+            </div>
+
+            <div class="menu-section-divider">Non-Caffeine Crafts</div>
+            <div class="menu-list">
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="name">Creamy Matcha Craft</div>
+                        <div class="desc">Pure stone-ground Japanese Uji matcha custom hand-whisked and layered over cold milk</div>
+                    </div>
+                    <div class="price-badge">₱150</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="name">Ube White Chocolate</div>
+                        <div class="desc">Silky local ube extraction mixed with rich melted organic cocoa drops</div>
+                    </div>
+                    <div class="price-badge">₱155</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notepad-card" style="transform: rotate(-0.5deg);">
+            <div class="card-heading">⏰ Lounge Shifts</div>
+            <div class="schedule-box">
+                <div class="shift-row">
+                    <strong>Monday – Wednesday</strong>
+                    <span class="shift-time">7:00 AM – 9:30 PM</span>
+                </div>
+                <div class="shift-row">
+                    <strong>Thursday – Friday</strong>
+                    <span class="shift-time">7:00 AM – 10:30 PM</span>
+                </div>
+                <div class="shift-row">
+                    <strong>Saturday</strong>
+                    <span class="shift-time">7:00 AM – 10:30 PM</span>
+                </div>
+                <div class="shift-row">
+                    <strong>Sunday</strong>
+                    <span class="shift-time">9:00 AM – 9:00 PM</span>
+                </div>
+            </div>
+
+            <div class="branch-meta-text">
+                📍 3/F Bonifacio Stopover, Bonifacio Global City, Taguig City
+            </div>
+        </div>
+
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="action-button">
+            Open Map & Navigation
+        </a>
+
+    </div>
+
+    <footer>
+        SUKI_CAFE_BGC // COFFEE_CART_CATERING_2026
+    </footer>
+
+</body>
+</html>
